@@ -130,14 +130,14 @@
   */
   
   .brand img {
-    width: 52px !important;
-    height: 52px !important;
+    width: 108px !important;
+    height: 108px !important;
   
-    max-width: 52px !important;
-    max-height: 52px !important;
+    max-width: 108px !important;
+    max-height: 108px !important;
   
-    min-width: 52px;
-    min-height: 52px;
+    min-width: 108px;
+    min-height: 108px;
   
     object-fit: contain;
   

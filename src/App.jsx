@@ -19,7 +19,7 @@ import {
 } from './products';
 
 const COMPANY_EMAIL = 'info@easternmedsupplies.com';
-const COMPANY_PHONE = '+966 54 195 1966';
+const COMPANY_PHONE = '+966 13 891 9092';
 const DETAILED_CATEGORIES = new Set(categories.slice(0, 4));
 const CATEGORY_GALLERY_IMAGES = {
   'Medical Disposables': ['/images/MD2.webp', '/images/MD3.webp', '/images/MD4.jpg', '/images/MD5.jpg'],
@@ -40,7 +40,7 @@ function Brand() {
       href="#home"
       aria-label="Eastern Med Supplies home"
     >
-      <img src="/Logo & Tagline.png" alt="" />
+      <img src="/New_logo.jpeg" alt="Eastern Med Supplies" />
       <span>
         <b>Eastern Med Supplies</b>
         <small>Better Supplies. Healthier Tomorrow.</small>
@@ -540,9 +540,10 @@ function ContactPage() {
   return <section className="contact contact-page"><div className="container contact-grid">
     <div><p className="eyebrow teal">Contact</p><h2>Get in touch with Eastern Med Supplies.</h2><p>Eastern Med Supplies provides dependable medical products and healthcare supply solutions for hospitals, clinics and institutions.</p><a className="btn light" href={`mailto:${COMPANY_EMAIL}`}><Mail size={17}/> Contact Us</a></div>
       <div className="contact-box contact-info">
-        <div className="contact-info-item"><MapPin/><span><small>Company Address</small><address>Building No. 7759,<br/>Prince Thamer 17th Street,<br/>P.O. Box 20030, Al Shamaliya,<br/>Al Khobar 31952,<br/>Kingdom of Saudi Arabia.</address></span></div>
+        <div className="contact-info-item"><MapPin/><span><small>Company Address</small><address>Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</address></span></div>
         <a className="contact-info-item" href={`mailto:${COMPANY_EMAIL}`}><Mail/><span><small>EMAIL</small>{COMPANY_EMAIL}</span></a>
-        <a className="contact-info-item" href="tel:+966541951966"><Phone/><span><small>Phone</small>{COMPANY_PHONE}</span></a>
+        <a className="contact-info-item" href="tel:+966138919092"><Phone/><span><small>Phone</small>{COMPANY_PHONE}</span></a>
+        <a className="contact-info-item" href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer"><span><small>Website</small>www.easternmedsupplies.com</span></a>
     </div>
   </div></section>;
 }
@@ -761,9 +762,10 @@ function App() {
 
           <div className="footer-company-info">
             <strong>Eastern Med Supplies</strong>
-            <p><b>Address:</b> Building No. 7759,<br/>Prince Thamer 17th Street,<br/>P.O. Box 20030, Al Shamaliya,<br/>Al Khobar 31952,<br/>Kingdom of Saudi Arabia.</p>
-            <p><b>Phone:</b> <a href="tel:+966541951966">+966 54 195 1966</a></p>
+            <p><b>Address:</b> Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</p>
+            <p><b>Phone:</b> <a href="tel:+966138919092">+966 13 891 9092</a></p>
             <p><b>Email:</b> <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a></p>
+            <p><b>Website:</b> <a href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer">www.easternmedsupplies.com</a></p>
           </div>
 
         </div>

@@ -38,11 +38,11 @@ function Brand() {
     <a
       className="brand"
       href="#home"
-      aria-label="Eastern Med Supplies home"
+      aria-label="Eastern Medical Supplies home"
     >
-      <img src="/New_logo.jpeg" alt="Eastern Med Supplies" />
+      <img src="/New_logo.jpeg" alt="Eastern Medical Supplies" />
       <span>
-        <b>Eastern Med Supplies</b>
+        <b>Eastern Medical Supplies</b>
         <small>Better Supplies. Healthier Tomorrow.</small>
       </span>
     </a>
@@ -362,7 +362,7 @@ function HomePage({ go }) {
           <div className="hero-copy reveal">
 
             <p className="eyebrow">
-              Eastern Med Supplies
+              Eastern Medical Supplies
             </p>
 
             <h1>Healthcare Excellence, Built on <em><AnimatedHeroWord />.</em></h1>
@@ -482,11 +482,11 @@ function AboutPage() {
   ];
   return <>
     <section className="section about-intro"><div className="container split">
-      <div className="about-intro-heading reveal"><p className="eyebrow">About Us</p><h2>About Eastern Med Supplies</h2></div>
-      <div className="copy about-intro-copy reveal"><p>Eastern Med Supplies is focused on providing dependable medical products and healthcare supply solutions for professional and institutional requirements.</p><p>We support hospitals, clinics and institutions with medical supplies, equipment and responsive service.</p></div>
+      <div className="about-intro-heading reveal"><p className="eyebrow">About Us</p><h2>About Eastern Medical Supplies</h2></div>
+      <div className="copy about-intro-copy reveal"><p>Eastern Medical Supplies is focused on providing dependable medical products and healthcare supply solutions for professional and institutional requirements.</p><p>We support hospitals, clinics and institutions with medical supplies, equipment and responsive service.</p></div>
     </div></section>
     <section className="section soft why-us-section"><div className="container">
-      <div className="section-head reveal"><p className="eyebrow">Why Eastern Med Supplies</p><h2>Professional service with a healthcare focus.</h2></div>
+      <div className="section-head reveal"><p className="eyebrow">Why Eastern Medical Supplies</p><h2>Professional service with a healthcare focus.</h2></div>
       <div className="cards three">{reasons.map(([title, body], i) => <article className="why-card reveal" style={{ '--card-index': i }} key={title}><span>0{i + 1}</span><ShieldCheck /><h3>{title}</h3><p>{body}</p></article>)}</div>
     </div></section>
     <section className="section leadership-section"><div className="container">
@@ -497,7 +497,7 @@ function AboutPage() {
           <h3>Mr. Ibrahim Saeed Al Ghamdi</h3>
           <p className="leader-role">CEO</p>
           <div className="leader-message">
-            <p>At Eastern Med Supplies, our vision is to build a trusted name in the healthcare supply industry through integrity, reliability, and an unwavering commitment to quality.</p>
+            <p>At Eastern Medical Supplies, our vision is to build a trusted name in the healthcare supply industry through integrity, reliability, and an unwavering commitment to quality.</p>
             <p>We believe that access to dependable medical products plays an important role in strengthening healthcare services.</p>
             <p>Our long-term goal is to expand our reach, build lasting partnerships, and contribute meaningfully to better healthcare outcomes across the region and beyond.</p>
           </div>
@@ -515,7 +515,7 @@ function AboutPage() {
       </div>
     </div></section>
     <section className="section soft"><div className="container">
-      <div className="section-head team-section-head"><p className="eyebrow">Our Team</p><h2>Our Team</h2><p className="team-intro">Behind every successful partnership is a team committed to excellence. At Eastern Med Supplies, our people bring together expertise, dedication, and collaboration to ensure dependable service, meaningful customer relationships, and solutions that support better healthcare.</p></div>
+      <div className="section-head team-section-head"><p className="eyebrow">Our Team</p><h2>Our Team</h2><p className="team-intro">Behind every successful partnership is a team committed to excellence. At Eastern Medical Supplies, our people bring together expertise, dedication, and collaboration to ensure dependable service, meaningful customer relationships, and solutions that support better healthcare.</p></div>
       <div className="team-grid">
         {[
           ['Rayed Ahmed', 'Procurement Specialist'],
@@ -538,7 +538,7 @@ function ServicesPage() {
 
 function ContactPage() {
   return <section className="contact contact-page"><div className="container contact-grid">
-    <div><p className="eyebrow teal">Contact</p><h2>Get in touch with Eastern Med Supplies.</h2><p>Eastern Med Supplies provides dependable medical products and healthcare supply solutions for hospitals, clinics and institutions.</p><a className="btn light" href={`mailto:${COMPANY_EMAIL}`}><Mail size={17}/> Contact Us</a></div>
+    <div><p className="eyebrow teal">Contact</p><h2>Get in touch with Eastern Medical Supplies.</h2><p>Eastern Medical Supplies provides dependable medical products and healthcare supply solutions for hospitals, clinics and institutions.</p><a className="btn light" href={`mailto:${COMPANY_EMAIL}`}><Mail size={17}/> Contact Us</a></div>
       <div className="contact-box contact-info">
         <div className="contact-info-item"><MapPin/><span><small>Company Address</small><address>Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</address></span></div>
         <a className="contact-info-item" href={`mailto:${COMPANY_EMAIL}`}><Mail/><span><small>EMAIL</small>{COMPANY_EMAIL}</span></a>
@@ -761,7 +761,7 @@ function App() {
           </p>
 
           <div className="footer-company-info">
-            <strong>Eastern Med Supplies</strong>
+            <strong>Eastern Medical Supplies</strong>
             <p><b>Address:</b> Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</p>
             <p><b>Phone:</b> <a href="tel:+966138919092">+966 13 891 9092</a></p>
             <p><b>Email:</b> <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a></p>

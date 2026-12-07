@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { translate } from './i18n';
 import {
   ArrowRight,
   CheckCircle2,
@@ -33,17 +34,18 @@ const CATEGORY_GALLERY_IMAGES = {
 // BRAND
 // ---------------------------------------------------------
 
-function Brand() {
+function Brand({ language }) {
+  const t = (text) => translate(text, language);
   return (
     <a
       className="brand"
       href="#home"
-      aria-label="Eastern Medical Supplies home"
+      aria-label={t("Eastern Medical Supplies home")}
     >
-      <img src="/New_logo.jpeg" alt="Eastern Medical Supplies" />
+      <img src="/New_logo.jpeg" alt={t("Eastern Medical Supplies")} />
       <span>
-        <b>Eastern Medical Supplies</b>
-        <small>Better Supplies. Healthier Tomorrow.</small>
+        <b>{t("Eastern Medical Supplies")}</b>
+        <small>{t("Better Supplies. Healthier Tomorrow.")}</small>
       </span>
     </a>
   );
@@ -54,27 +56,28 @@ function Brand() {
 // PRODUCT CARD
 // ---------------------------------------------------------
 
-function ProductCard({ product }) {
+function ProductCard({ product, language }) {
+  const t = (text) => translate(text, language);
   return (
     <article className="product-card">
       <div className="product-img">
-        <img src={product.image} alt={product.name} />
+        <img src={product.image} alt={t(product.name)} />
       </div>
 
       <div className="product-body">
-        <span>{product.category}</span>
+        <span>{t(product.category)}</span>
 
-        <h3>{product.name}</h3>
+        <h3>{t(product.name)}</h3>
 
-        <p>{product.description}</p>
+        <p>{t(product.description)}</p>
 
         <a
           className="btn outline"
           href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
-            'Product enquiry: ' + product.name
+            t('Product enquiry: ') + t(product.name)
           )}`}
         >
-          Enquire <Mail size={16} />
+          {t("Enquire")} <Mail size={16} />
         </a>
       </div>
     </article>
@@ -86,20 +89,21 @@ function ProductCard({ product }) {
 // PRODUCTS HOME PAGE
 // ---------------------------------------------------------
 
-function ProductsPage({ initialExpandedCategory = null }) {
+function ProductsPage({ initialExpandedCategory = null, language }) {
+  const t = (text) => translate(text, language);
   const [expandedCategory, setExpandedCategory] = useState(initialExpandedCategory);
   return (
     <section className="section products-page">
       <div className="container">
 
         <div className="section-head reveal">
-          <p className="eyebrow">Product Catalogue</p>
+          <p className="eyebrow">{t("Product Catalogue")}</p>
 
-          <h2>Explore Our Product Categories</h2>
+          <h2>{t("Explore Our Product Categories")}</h2>
 
           <p>
-            Browse our healthcare product categories and explore
-            the products available within each range.
+            {t("Browse our healthcare product categories and explore the products available within each range.")}
+
           </p>
         </div>
 
@@ -121,16 +125,16 @@ function ProductsPage({ initialExpandedCategory = null }) {
                       data?.image ||
                       'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1000&q=80'
                     }
-                    alt={category}
+                    alt={t(category)}
                   />
 
                 </div>
 
                 <div className="category-content">
 
-                  <h3>{category}</h3>
+                  <h3>{t(category)}</h3>
 
-                  {(hasDetailPage || hasProducts) && <span>{hasDetailPage ? 'View Products' : expandedCategory === category ? 'Hide Products' : 'View Products'}<ArrowRight size={16} /></span>}
+                  {(hasDetailPage || hasProducts) && <span>{hasDetailPage ? t("View Products") : expandedCategory === category ? t("Hide Products") : t("View Products")}<ArrowRight size={16} /></span>}
 
                 </div>
 
@@ -157,10 +161,10 @@ function ProductsPage({ initialExpandedCategory = null }) {
           const slug = categoryData[expandedCategory]?.slug || expandedCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           return <section className="inline-category-products" id={`inline-products-${slug}`} aria-live="polite">
             <div className="inline-category-heading">
-              <h3>{expandedCategory}</h3>
-              <button type="button" className="inline-category-collapse" onClick={() => setExpandedCategory(null)} aria-label={`Collapse ${expandedCategory}`}>Close <X size={15} /></button>
+              <h3>{t(expandedCategory)}</h3>
+              <button type="button" className="inline-category-collapse" onClick={() => setExpandedCategory(null)} aria-label={`${t("Collapse")} ${t(expandedCategory)}`}>{t("Close")} <X size={15} /></button>
             </div>
-            {names.length > 0 && <ul>{names.map(product => <li key={product.id}>{product.name}</li>)}</ul>}
+            {names.length > 0 && <ul>{names.map(product => <li key={product.id}>{t(product.name)}</li>)}</ul>}
           </section>;
         })()}
 
@@ -174,7 +178,8 @@ function ProductsPage({ initialExpandedCategory = null }) {
 // CATEGORY PAGE
 // ---------------------------------------------------------
 
-function CategoryPage({ category }) {
+function CategoryPage({ category, language }) {
+  const t = (text) => translate(text, language);
 
   const data = getCategoryBySlug(category);
 
@@ -183,10 +188,10 @@ function CategoryPage({ category }) {
     return (
       <section className="section">
         <div className="container">
-          <h2>Category not found</h2>
+          <h2>{t("Category not found")}</h2>
 
           <a href="#products" className="btn primary">
-            Back to Products
+            {t("Back to Products")}
           </a>
         </div>
       </section>
@@ -213,7 +218,7 @@ function CategoryPage({ category }) {
         {/* BACK BUTTON */}
 
         <a href="#products" className="back-link">
-          ← Back to Product Categories
+          ← {t("Back to Product Categories")}
         </a>
 
 
@@ -223,19 +228,19 @@ function CategoryPage({ category }) {
 
           <img
             src={data.image}
-            alt={categoryName}
+            alt={t(categoryName)}
           />
 
           <div className="category-hero-content">
 
             <p className="eyebrow">
-              Product Category
+              {t("Product Category")}
             </p>
 
-            <h1>{categoryName}</h1>
+            <h1>{t(categoryName)}</h1>
 
             <p>
-              {data.description}
+              {t(data.description)}
             </p>
 
           </div>
@@ -250,11 +255,11 @@ function CategoryPage({ category }) {
           <div className="section-head">
 
             <p className="eyebrow">
-              Products
+              {t("Products")}
             </p>
 
             <h2>
-              Products in {categoryName}
+              {t("Products in")} {t(categoryName)}
             </h2>
 
           </div>
@@ -263,29 +268,29 @@ function CategoryPage({ category }) {
           {categoryProducts.length > 0 && (
 
             <div className="category-products-layout">
-              <div className="category-product-list" aria-label={`Products in ${categoryName}`}>
+              <div className="category-product-list" aria-label={`${t("Products in")} ${t(categoryName)}`}>
                 {categoryProducts.map(product => (
                   <a
                     className="category-product-name"
                     key={product.id}
-                    href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent('Product enquiry: ' + product.name)}`}
+                    href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(t('Product enquiry: ') + t(product.name))}`}
                   >
-                    <span>{product.name}</span>
+                    <span>{t(product.name)}</span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
                 ))}
               </div>
 
-              <div className="category-product-gallery" aria-label={`${categoryName} product images`}>
+              <div className="category-product-gallery" aria-label={`${t(categoryName)} ${language === "ar" ? "صور المنتجات" : "product images"}`}>
                 {CATEGORY_GALLERY_IMAGES[categoryName] ? (
                   CATEGORY_GALLERY_IMAGES[categoryName].map((image, index) => (
                     <div className="category-gallery-image" key={image}>
-                      <img src={image} alt={`${categoryName} product image ${index + 1}`} loading="lazy" />
+                      <img src={image} alt={`${t(categoryName)} ${language === "ar" ? "صورة المنتج" : "product image"} ${index + 1}`} loading="lazy" />
                     </div>
                   ))
                 ) : categoryProducts.slice(0, 4).map(product => (
                   <div className="category-gallery-image" key={product.id}>
-                    <img src={product.image || data.image} alt={`${product.name} - ${categoryName}`} loading="lazy" />
+                    <img src={product.image || data.image} alt={`${t(product.name)} - ${t(categoryName)}`} loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -301,8 +306,9 @@ function CategoryPage({ category }) {
 }
 
 
-function AnimatedHeroWord() {
-  const words = ['Trust', 'Quality', 'Reliability', 'Excellence'];
+function AnimatedHeroWord({ language }) {
+  const t = (text) => translate(text, language);
+  const words = ['Trust', 'Quality', 'Reliability', 'Excellence'].map(t);
   const [wordIndex, setWordIndex] = useState(0);
   const [displayWord, setDisplayWord] = useState(words[0]);
   const [deleting, setDeleting] = useState(false);
@@ -317,8 +323,14 @@ function AnimatedHeroWord() {
   }, []);
 
   useEffect(() => {
+    setWordIndex(0);
+    setDisplayWord(t('Trust'));
+    setDeleting(false);
+  }, [language]);
+
+  useEffect(() => {
     if (reducedMotion) {
-      setDisplayWord('Trust');
+      setDisplayWord(t('Trust'));
       return undefined;
     }
     const target = words[wordIndex];
@@ -336,9 +348,9 @@ function AnimatedHeroWord() {
       }, 260);
     }
     return () => window.clearTimeout(timer);
-  }, [displayWord, wordIndex, deleting, reducedMotion]);
+  }, [displayWord, wordIndex, deleting, reducedMotion, language]);
 
-  return <span className="typewriter-word" aria-label={reducedMotion ? 'Trust' : undefined} aria-live="polite">{displayWord}<span className="typewriter-cursor" aria-hidden="true" /></span>;
+  return <span className="typewriter-word" aria-label={reducedMotion ? t('Trust') : undefined} aria-live="polite">{displayWord}<span className="typewriter-cursor" aria-hidden="true" /></span>;
 }
 
 
@@ -346,7 +358,8 @@ function AnimatedHeroWord() {
 // HOME PAGE
 // ---------------------------------------------------------
 
-function HomePage({ go }) {
+function HomePage({ go, language }) {
+  const t = (text) => translate(text, language);
 
   return (
     <>
@@ -362,15 +375,15 @@ function HomePage({ go }) {
           <div className="hero-copy reveal">
 
             <p className="eyebrow">
-              Eastern Medical Supplies
+              {t("Eastern Medical Supplies")}
             </p>
 
-            <h1>Healthcare Excellence, Built on <em><AnimatedHeroWord />.</em></h1>
+            <h1>{t("Healthcare Excellence, Built on ")}<em><AnimatedHeroWord language={language} />.</em></h1>
 
             <p className="lead">
-              Professional medical supplies, equipment and
-              healthcare solutions for hospitals, clinics
-              and institutions.
+              {t("Professional medical supplies, equipment and healthcare solutions for hospitals, clinics and institutions.")}
+
+
             </p>
 
             <div className="actions">
@@ -379,7 +392,7 @@ function HomePage({ go }) {
                 className="btn primary"
                 onClick={() => go('products')}
               >
-                Explore Products
+                {t("Explore Products")}
                 <ArrowRight size={18} />
               </button>
 
@@ -387,7 +400,7 @@ function HomePage({ go }) {
                 className="btn light"
                 href={`mailto:${COMPANY_EMAIL}`}
               >
-                Contact Us
+                {t("Contact Us")}
                 <Mail size={17} />
               </a>
 
@@ -400,7 +413,7 @@ function HomePage({ go }) {
 
             <img
               src="/assets/hero-medical.jpg"
-              alt="Medical supplies"
+              alt={t("Medical supplies")}
             />
 
             <div className="hero-badge">
@@ -408,9 +421,9 @@ function HomePage({ go }) {
               <ShieldCheck />
 
               <div>
-                <b>Healthcare-focused supply</b>
+                <b>{t("Healthcare-focused supply")}</b>
                 <span>
-                  Professional service & support
+                  {t("Professional service & support")}
                 </span>
               </div>
 
@@ -432,15 +445,15 @@ function HomePage({ go }) {
           <div className="section-head row reveal">
 
             <div>
-              <p className="eyebrow">Our Products</p>
-              <h2>Healthcare products for every need.</h2>
+              <p className="eyebrow">{t("Our Products")}</p>
+              <h2>{t("Healthcare products for every need.")}</h2>
             </div>
 
             <a
               href="#products"
               className="btn primary"
             >
-              See All Products
+              {t("See All Products")}
               <ArrowRight size={17} />
             </a>
 
@@ -453,8 +466,8 @@ function HomePage({ go }) {
 
       <section className="section home-services-preview">
         <div className="container home-services-row">
-          <div><p className="eyebrow">Our Services</p><h2>Support from sourcing through delivery.</h2><p>Explore our healthcare supply, procurement and logistics services.</p></div>
-          <a className="btn outline" href="#services">Explore Our Services <ArrowRight size={17} /></a>
+          <div><p className="eyebrow">{t("Our Services")}</p><h2>{t("Support from sourcing through delivery.")}</h2><p>{t("Explore our healthcare supply, procurement and logistics services.")}</p></div>
+          <a className="btn outline" href="#services">{t("Explore Our Services")} <ArrowRight size={17} /></a>
         </div>
       </section>
 
@@ -471,7 +484,8 @@ const serviceItems = [
   ['Institutional Healthcare Supply', 'Structured support for hospitals, clinics and institutions.']
 ];
 
-function AboutPage() {
+function AboutPage({ language }) {
+  const t = (text) => translate(text, language);
   const reasons = [
     ['Quality', 'A careful, professional approach to the products and solutions we represent.'],
     ['Reliability', 'Clear communication and dependable support throughout every enquiry.'],
@@ -482,68 +496,70 @@ function AboutPage() {
   ];
   return <>
     <section className="section about-intro"><div className="container split">
-      <div className="about-intro-heading reveal"><p className="eyebrow">About Us</p><h2>About Eastern Medical Supplies</h2></div>
-      <div className="copy about-intro-copy reveal"><p>Eastern Medical Supplies is focused on providing dependable medical products and healthcare supply solutions for professional and institutional requirements.</p><p>We support hospitals, clinics and institutions with medical supplies, equipment and responsive service.</p></div>
+      <div className="about-intro-heading reveal"><p className="eyebrow">{t("About Us")}</p><h2>{t("About Eastern Medical Supplies")}</h2></div>
+      <div className="copy about-intro-copy reveal"><p>{t("Eastern Medical Supplies is focused on providing dependable medical products and healthcare supply solutions for professional and institutional requirements.")}</p><p>{t("We support hospitals, clinics and institutions with medical supplies, equipment and responsive service.")}</p></div>
     </div></section>
     <section className="section soft why-us-section"><div className="container">
-      <div className="section-head reveal"><p className="eyebrow">Why Eastern Medical Supplies</p><h2>Professional service with a healthcare focus.</h2></div>
-      <div className="cards three">{reasons.map(([title, body], i) => <article className="why-card reveal" style={{ '--card-index': i }} key={title}><span>0{i + 1}</span><ShieldCheck /><h3>{title}</h3><p>{body}</p></article>)}</div>
+      <div className="section-head reveal"><p className="eyebrow">{t("Why Eastern Medical Supplies")}</p><h2>{t("Professional service with a healthcare focus.")}</h2></div>
+      <div className="cards three">{reasons.map(([title, body], i) => <article className="why-card reveal" style={{ '--card-index': i }} key={title}><span>0{i + 1}</span><ShieldCheck /><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
     </div></section>
     <section className="section leadership-section"><div className="container">
-      <div className="section-head"><p className="eyebrow">Leadership</p><h2>Leadership</h2></div>
+      <div className="section-head"><p className="eyebrow">{t("Leadership")}</p><h2>{t("Leadership")}</h2></div>
       <div className="leadership-grid">
         <article className="leader reveal" tabIndex={0}>
-          <img src="/assets/leadership/ceo-ibrahim.jpeg" alt="Mr. Ibrahim Saeed Al Ghamdi" />
-          <h3>Mr. Ibrahim Saeed Al Ghamdi</h3>
-          <p className="leader-role">CEO</p>
+          <img src="/assets/leadership/ceo-ibrahim.jpeg" alt={language === "ar" ? "السيد إبراهيم سعيد الغامدي" : "Mr. Ibrahim Saeed Al Ghamdi"} />
+          <h3>{language === "ar" ? "إبراهيم سعيد الغامدي" : "Mr. Ibrahim Saeed Al Ghamdi"}</h3>
+          <p className="leader-role">{t("CEO")}</p>
           <div className="leader-message">
-            <p>At Eastern Medical Supplies, our vision is to build a trusted name in the healthcare supply industry through integrity, reliability, and an unwavering commitment to quality.</p>
-            <p>We believe that access to dependable medical products plays an important role in strengthening healthcare services.</p>
-            <p>Our long-term goal is to expand our reach, build lasting partnerships, and contribute meaningfully to better healthcare outcomes across the region and beyond.</p>
+            <p>{t("At Eastern Medical Supplies, our vision is to build a trusted name in the healthcare supply industry through integrity, reliability, and an unwavering commitment to quality.")}</p>
+            <p>{t("We believe that access to dependable medical products plays an important role in strengthening healthcare services.")}</p>
+            <p>{t("Our long-term goal is to expand our reach, build lasting partnerships, and contribute meaningfully to better healthcare outcomes across the region and beyond.")}</p>
           </div>
         </article>
         <article className="leader reveal" tabIndex={0}>
-          <img src="/assets/leadership/executive-samir.jpeg" alt="Mr. Samir Ahmed Shaik" />
-          <h3>Mr. Samir Ahmed Shaik</h3>
-          <p className="leader-role">Executive Director</p>
+          <img src="/assets/leadership/executive-samir.jpeg" alt={language === "ar" ? "السيد سمير أحمد شيخ" : "Mr. Samir Ahmed Shaik"} />
+          <h3>{language === "ar" ? "سمير أحمد شيخ" : "Mr. Samir Ahmed Shaik"}</h3>
+          <p className="leader-role">{t("Executive Director")}</p>
           <div className="leader-message">
-            <p>Our commitment goes beyond supplying medical products; it is about understanding the evolving needs of healthcare professionals and delivering solutions they can depend on.</p>
-            <p>Through strong customer relationships, operational excellence, and continuous improvement, we aim to provide reliable, high-quality, and cost-effective solutions.</p>
-            <p>We remain focused on strengthening our capabilities and building long-term partnerships founded on trust and service.</p>
+            <p>{t("Our commitment goes beyond supplying medical products; it is about understanding the evolving needs of healthcare professionals and delivering solutions they can depend on.")}</p>
+            <p>{t("Through strong customer relationships, operational excellence, and continuous improvement, we aim to provide reliable, high-quality, and cost-effective solutions.")}</p>
+            <p>{t("We remain focused on strengthening our capabilities and building long-term partnerships founded on trust and service.")}</p>
           </div>
         </article>
       </div>
     </div></section>
     <section className="section soft"><div className="container">
-      <div className="section-head team-section-head"><p className="eyebrow">Our Team</p><h2>Our Team</h2><p className="team-intro">Behind every successful partnership is a team committed to excellence. At Eastern Medical Supplies, our people bring together expertise, dedication, and collaboration to ensure dependable service, meaningful customer relationships, and solutions that support better healthcare.</p></div>
+      <div className="section-head team-section-head"><p className="eyebrow">{t("Our Team")}</p><h2>{t("Our Team")}</h2><p className="team-intro">{t("Behind every successful partnership is a team committed to excellence. At Eastern Medical Supplies, our people bring together expertise, dedication, and collaboration to ensure dependable service, meaningful customer relationships, and solutions that support better healthcare.")}</p></div>
       <div className="team-grid">
         {[
           ['Rayed Ahmed', 'Procurement Specialist'],
           ['Tutail Raza', 'Business Development Manager'],
           ['Safvan Nazeer', 'Financial Analyst'],
           ['Hamad Al Shehri', 'HR Manager']
-        ].map(([name, role], index) => <article className="team-member reveal" style={{ '--stagger-index': index }} key={name}><h3>{name}</h3><p>{role}</p></article>)}
+        ].map(([name, role], index) => <article className="team-member reveal" style={{ '--stagger-index': index }} key={name}><h3>{language === "ar" ? ({"Rayed Ahmed":"رايد أحمد","Tutail Raza":"توتيل رضا","Safvan Nazeer":"صفوان نظير","Hamad Al Shehri":"حمد الشهري"}[name] || name) : name}</h3><p>{t(role)}</p></article>)}
       </div>
     </div></section>
   </>;
 }
 
-function ServicesPage() {
+function ServicesPage({ language }) {
+  const t = (text) => translate(text, language);
   return <section className="section dark"><div className="container">
-    <div className="section-head reveal"><p className="eyebrow teal">Our Services</p><h2>From sourcing to supply, with clear support.</h2><p>Practical healthcare supply services for hospitals, clinics and institutions.</p></div>
-    <div className="cards three">{serviceItems.map(([title, body]) => <article className="service-card reveal" key={title}><Truck/><h3>{title}</h3><p>{body}</p></article>)}</div>
-    <a className="btn light services-enquiry" href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent('Service enquiry')}`}>Contact us about our services <ArrowRight size={17}/></a>
+    <div className="section-head reveal"><p className="eyebrow teal">{t("Our Services")}</p><h2>{t("From sourcing to supply, with clear support.")}</h2><p>{t("Practical healthcare supply services for hospitals, clinics and institutions.")}</p></div>
+    <div className="cards three">{serviceItems.map(([title, body]) => <article className="service-card reveal" key={title}><Truck/><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
+    <a className="btn light services-enquiry" href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(t('Service enquiry'))}`}>{t("Contact us about our services")} <ArrowRight size={17}/></a>
   </div></section>;
 }
 
-function ContactPage() {
+function ContactPage({ language }) {
+  const t = (text) => translate(text, language);
   return <section className="contact contact-page"><div className="container contact-grid">
-    <div><p className="eyebrow teal">Contact</p><h2>Get in touch with Eastern Medical Supplies.</h2><p>Eastern Medical Supplies provides dependable medical products and healthcare supply solutions for hospitals, clinics and institutions.</p><a className="btn light" href={`mailto:${COMPANY_EMAIL}`}><Mail size={17}/> Contact Us</a></div>
+    <div><p className="eyebrow teal">{t("Contact")}</p><h2>{t("Get in touch with Eastern Medical Supplies.")}</h2><p>{t("Eastern Medical Supplies provides dependable medical products and healthcare supply solutions for hospitals, clinics and institutions.")}</p><a className="btn light" href={`mailto:${COMPANY_EMAIL}`}><Mail size={17}/> {t("Contact Us")}</a></div>
       <div className="contact-box contact-info">
-        <div className="contact-info-item"><MapPin/><span><small>Company Address</small><address>Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</address></span></div>
-        <a className="contact-info-item" href={`mailto:${COMPANY_EMAIL}`}><Mail/><span><small>EMAIL</small>{COMPANY_EMAIL}</span></a>
-        <a className="contact-info-item" href="tel:+966138919092"><Phone/><span><small>Phone</small>{COMPANY_PHONE}</span></a>
-        <a className="contact-info-item" href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer"><span><small>Website</small>www.easternmedsupplies.com</span></a>
+        <div className="contact-info-item"><MapPin/><span><small>{t("Company Address")}</small><address dir="ltr">Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</address></span></div>
+        <a className="contact-info-item" href={`mailto:${COMPANY_EMAIL}`}><Mail/><span><small>{t("Email:")}</small><bdi dir="ltr">{COMPANY_EMAIL}</bdi></span></a>
+        <a className="contact-info-item" href="tel:+966138919092"><Phone/><span><small>{t("Phone:")}</small><bdi dir="ltr">{COMPANY_PHONE}</bdi></span></a>
+        <a className="contact-info-item" href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer"><span><small>{t("Website:")}</small>www.easternmedsupplies.com</span></a>
     </div>
   </div></section>;
 }
@@ -556,6 +572,15 @@ function ContactPage() {
 function App() {
 
   const [menu, setMenu] = useState(false);
+  const [language, setLanguage] = useState(() => localStorage.getItem('site-language') === 'ar' ? 'ar' : 'en');
+  const t = (text) => translate(text, language);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('site-language', language);
+    document.title = language === "ar" ? "إيسترن ميديكال سبلايز | مستلزمات أفضل، وغدٌ أكثر صحة." : "Eastern Medical Supplies | Better Supplies. Healthier Tomorrow.";
+  }, [language]);
 
   const [route, setRoute] = useState(
     window.location.hash || '#home'
@@ -631,24 +656,24 @@ function App() {
     );
     const categoryName = categories.find(name => categoryData[name]?.slug === slug);
     if (categoryName && DETAILED_CATEGORIES.has(categoryName)) {
-      page = <CategoryPage category={slug} />;
+      page = <CategoryPage category={slug} language={language} />;
     } else {
-      page = <ProductsPage key={slug} initialExpandedCategory={categoryName || null} />;
+      page = <ProductsPage key={slug} initialExpandedCategory={categoryName || null} language={language} />;
     }
 
   } else if (route === '#products') {
 
-    page = <ProductsPage />;
+    page = <ProductsPage language={language} />;
 
   } else if (route === '#about') {
-    page = <AboutPage />;
+    page = <AboutPage language={language} />;
   } else if (route === '#services') {
-    page = <ServicesPage />;
+    page = <ServicesPage language={language} />;
   } else if (route === '#contact') {
-    page = <ContactPage />;
+    page = <ContactPage language={language} />;
   } else {
 
-    page = <HomePage go={go} />;
+    page = <HomePage go={go} language={language} />;
 
   }
 
@@ -663,7 +688,7 @@ function App() {
 
         <div className="container nav">
 
-          <Brand />
+          <Brand language={language} />
 
 
           <nav
@@ -678,35 +703,35 @@ function App() {
               href="#home"
               onClick={() => setMenu(false)}
             >
-              Home
+              {t("Home")}
             </a>
 
             <a
               href="#about"
               onClick={() => setMenu(false)}
             >
-              About Us
+              {t("About Us")}
             </a>
 
             <a
               href="#products"
               onClick={() => setMenu(false)}
             >
-              Products
+              {t("Products")}
             </a>
 
             <a
               href="#services"
               onClick={() => setMenu(false)}
             >
-              Services
+              {t("Services")}
             </a>
 
             <a
               href="#contact"
               onClick={() => setMenu(false)}
             >
-              Contact
+              {t("Contact")}
             </a>
 
           </nav>
@@ -716,17 +741,23 @@ function App() {
             className="nav-cta"
             href="#products"
           >
-            Explore Products
+            {t("Explore Products")}
             <ArrowRight size={16} />
           </a>
 
+
+          <div className="language-switcher" role="group" aria-label={language === "ar" ? "اللغة" : "Language"}>
+            <button type="button" className={language === "en" ? "language-option selected" : "language-option"} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" className={language === "ar" ? "language-option selected" : "language-option"} aria-pressed={language === "ar"} onClick={() => setLanguage("ar")}>Arabic</button>
+          </div>
 
           <button
             className="menu-btn"
             onClick={() =>
               setMenu(!menu)
             }
-            aria-label="Menu"
+            aria-label={t("Menu")}
           >
 
             {menu
@@ -754,18 +785,18 @@ function App() {
 
         <div className="container footer-grid">
 
-          <Brand />
+          <Brand language={language} />
 
           <p>
-            Better Supplies. Healthier Tomorrow.
+            {t("Better Supplies. Healthier Tomorrow.")}
           </p>
 
           <div className="footer-company-info">
-            <strong>Eastern Medical Supplies</strong>
-            <p><b>Address:</b> Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</p>
-            <p><b>Phone:</b> <a href="tel:+966138919092">+966 13 891 9092</a></p>
-            <p><b>Email:</b> <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a></p>
-            <p><b>Website:</b> <a href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer">www.easternmedsupplies.com</a></p>
+            <strong>{t("Eastern Medical Supplies")}</strong>
+            <p><b>{t("Address:")}</b> Building No. 7759 Prince Thamer 17th Street,<br/>PO Box 9092, Al Shamaliya,<br/>Al Khobar - 34426, KSA.</p>
+            <p><b>{t("Phone:")}</b> <a href="tel:+966138919092" dir="ltr">+966 13 891 9092</a></p>
+            <p><b>{t("Email:")}</b> <a href={`mailto:${COMPANY_EMAIL}`} dir="ltr">{COMPANY_EMAIL}</a></p>
+            <p><b>{t("Website:")}</b> <a href="http://www.easternmedsupplies.com" target="_blank" rel="noreferrer" dir="ltr">www.easternmedsupplies.com</a></p>
           </div>
 
         </div>
